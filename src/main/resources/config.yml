@@ -1,0 +1,598 @@
+# Metabolism configuration.
+#
+# Everything here can be applied with /metabolism reload.
+
+config-version: 2
+
+# Half-life, in hours of play, that a player's dietary balance decays toward
+# zero absent further eating. Nothing decays while the player is offline
+# or has a full hunger bar, since they could not eat to make up for it.
+decay-half-life-hours: 1.5
+
+# Balance every nutrient starts at for a new player.
+starting-balance: 0.6
+
+# Most any nutrient can hold, so a long feast cannot be banked for days.
+max-balance: 1.2
+
+# Players can hide both readouts with /metabolism display.
+display:
+  sidebar: true
+  action-bar: true
+  # The action bar fades after about 3 seconds, so keep this below that.
+  update-seconds: 2.0
+  # Held food is said to spoil soon below this share of its shelf life. 0 warns
+  # only once it has spoiled.
+  spoil-warning: 0.25
+
+# The least water and energy a player has after dying, as fractions of the
+# maximum; 0 leaves them as they were. Vanilla refills hunger in the same way.
+# Keep min-hydration above the dehydration tiers below, or players respawn slowed.
+respawn:
+  min-hydration: 0.6
+  min-energy: 0.5
+
+nutrition:
+  # Used for any material not listed under profiles below.
+  default-profile:
+    protein: 0.05
+    carbohydrates: 0.05
+    fats: 0.05
+    vitamins: 0.05
+    minerals: 0.05
+
+  # Nutritional profile per material (Bukkit Material name). Each value is
+  # the contribution to that category's balance from eating one of the item.
+  # Every vanilla food is listed. CAKE is per slice. Raw foods are worth about half of their cooked version.
+  profiles:
+    BREAD:
+      protein: 0.1
+      carbohydrates: 0.6
+      fats: 0.05
+      vitamins: 0.05
+      minerals: 0.05
+    COOKED_BEEF:
+      protein: 0.6
+      carbohydrates: 0.0
+      fats: 0.3
+      vitamins: 0.05
+      minerals: 0.1
+    GOLDEN_CARROT:
+      protein: 0.1
+      carbohydrates: 0.3
+      fats: 0.05
+      vitamins: 0.4
+      minerals: 0.2
+    APPLE:
+      protein: 0.02
+      carbohydrates: 0.2
+      fats: 0.01
+      vitamins: 0.3
+      minerals: 0.05
+    BAKED_POTATO:
+      protein: 0.08
+      carbohydrates: 0.5
+      fats: 0.01
+      vitamins: 0.15
+      minerals: 0.15
+    BEEF:
+      protein: 0.3
+      carbohydrates: 0.0
+      fats: 0.2
+      vitamins: 0.03
+      minerals: 0.05
+    BEETROOT:
+      protein: 0.03
+      carbohydrates: 0.15
+      fats: 0.0
+      vitamins: 0.2
+      minerals: 0.2
+    BEETROOT_SOUP:
+      protein: 0.08
+      carbohydrates: 0.35
+      fats: 0.02
+      vitamins: 0.4
+      minerals: 0.4
+    CAKE:
+      protein: 0.04
+      carbohydrates: 0.2
+      fats: 0.08
+      vitamins: 0.02
+      minerals: 0.03
+    CARROT:
+      protein: 0.02
+      carbohydrates: 0.2
+      fats: 0.0
+      vitamins: 0.35
+      minerals: 0.1
+    CHICKEN:
+      protein: 0.3
+      carbohydrates: 0.0
+      fats: 0.1
+      vitamins: 0.03
+      minerals: 0.05
+    CHORUS_FRUIT:
+      protein: 0.02
+      carbohydrates: 0.15
+      fats: 0.0
+      vitamins: 0.15
+      minerals: 0.15
+    COD:
+      protein: 0.25
+      carbohydrates: 0.0
+      fats: 0.05
+      vitamins: 0.1
+      minerals: 0.15
+    COOKED_CHICKEN:
+      protein: 0.6
+      carbohydrates: 0.0
+      fats: 0.15
+      vitamins: 0.08
+      minerals: 0.1
+    COOKED_COD:
+      protein: 0.5
+      carbohydrates: 0.0
+      fats: 0.08
+      vitamins: 0.15
+      minerals: 0.25
+    COOKED_MUTTON:
+      protein: 0.55
+      carbohydrates: 0.0
+      fats: 0.3
+      vitamins: 0.05
+      minerals: 0.15
+    COOKED_PORKCHOP:
+      protein: 0.55
+      carbohydrates: 0.0
+      fats: 0.35
+      vitamins: 0.08
+      minerals: 0.1
+    COOKED_RABBIT:
+      protein: 0.6
+      carbohydrates: 0.0
+      fats: 0.1
+      vitamins: 0.08
+      minerals: 0.15
+    COOKED_SALMON:
+      protein: 0.5
+      carbohydrates: 0.0
+      fats: 0.25
+      vitamins: 0.25
+      minerals: 0.2
+    COOKIE:
+      protein: 0.03
+      carbohydrates: 0.3
+      fats: 0.15
+      vitamins: 0.01
+      minerals: 0.03
+    DRIED_KELP:
+      protein: 0.03
+      carbohydrates: 0.08
+      fats: 0.0
+      vitamins: 0.1
+      minerals: 0.2
+    ENCHANTED_GOLDEN_APPLE:
+      protein: 0.3
+      carbohydrates: 0.5
+      fats: 0.1
+      vitamins: 1.0
+      minerals: 1.0
+    GLOW_BERRIES:
+      protein: 0.01
+      carbohydrates: 0.12
+      fats: 0.0
+      vitamins: 0.2
+      minerals: 0.05
+    GOLDEN_APPLE:
+      protein: 0.05
+      carbohydrates: 0.3
+      fats: 0.02
+      vitamins: 0.6
+      minerals: 0.6
+    HONEY_BOTTLE:
+      protein: 0.01
+      carbohydrates: 0.4
+      fats: 0.0
+      vitamins: 0.05
+      minerals: 0.05
+    MELON_SLICE:
+      protein: 0.01
+      carbohydrates: 0.12
+      fats: 0.0
+      vitamins: 0.15
+      minerals: 0.05
+    MILK_BUCKET:
+      protein: 0.25
+      carbohydrates: 0.15
+      fats: 0.2
+      vitamins: 0.15
+      minerals: 0.3
+    MUSHROOM_STEW:
+      protein: 0.2
+      carbohydrates: 0.25
+      fats: 0.1
+      vitamins: 0.25
+      minerals: 0.3
+    MUTTON:
+      protein: 0.28
+      carbohydrates: 0.0
+      fats: 0.15
+      vitamins: 0.03
+      minerals: 0.08
+    POISONOUS_POTATO:
+      protein: 0.01
+      carbohydrates: 0.1
+      fats: 0.0
+      vitamins: 0.02
+      minerals: 0.02
+    PORKCHOP:
+      protein: 0.28
+      carbohydrates: 0.0
+      fats: 0.18
+      vitamins: 0.03
+      minerals: 0.05
+    POTATO:
+      protein: 0.03
+      carbohydrates: 0.2
+      fats: 0.0
+      vitamins: 0.08
+      minerals: 0.08
+    PUFFERFISH:
+      protein: 0.05
+      carbohydrates: 0.0
+      fats: 0.01
+      vitamins: 0.02
+      minerals: 0.02
+    PUMPKIN_PIE:
+      protein: 0.15
+      carbohydrates: 0.5
+      fats: 0.25
+      vitamins: 0.3
+      minerals: 0.1
+    RABBIT:
+      protein: 0.3
+      carbohydrates: 0.0
+      fats: 0.05
+      vitamins: 0.03
+      minerals: 0.08
+    RABBIT_STEW:
+      protein: 0.6
+      carbohydrates: 0.45
+      fats: 0.15
+      vitamins: 0.4
+      minerals: 0.35
+    ROTTEN_FLESH:
+      protein: 0.08
+      carbohydrates: 0.0
+      fats: 0.04
+      vitamins: 0.0
+      minerals: 0.02
+    SALMON:
+      protein: 0.25
+      carbohydrates: 0.0
+      fats: 0.12
+      vitamins: 0.12
+      minerals: 0.1
+    SPIDER_EYE:
+      protein: 0.05
+      carbohydrates: 0.0
+      fats: 0.01
+      vitamins: 0.02
+      minerals: 0.02
+    SUSPICIOUS_STEW:
+      protein: 0.2
+      carbohydrates: 0.25
+      fats: 0.1
+      vitamins: 0.35
+      minerals: 0.3
+    SWEET_BERRIES:
+      protein: 0.01
+      carbohydrates: 0.12
+      fats: 0.0
+      vitamins: 0.25
+      minerals: 0.05
+    TROPICAL_FISH:
+      protein: 0.12
+      carbohydrates: 0.0
+      fats: 0.03
+      vitamins: 0.05
+      minerals: 0.08
+    # Water and other potions are drinks, not food (see hydration below).
+    POTION:
+      protein: 0.0
+      carbohydrates: 0.0
+      fats: 0.0
+      vitamins: 0.0
+      minerals: 0.0
+
+# Diet variety / dietary memory: repeating the same food shrinks its
+# contribution to dietary balance until it drops out of the recent window.
+variety:
+  # How many recent meals to remember per player, up to 170. 0 disables the penalty.
+  window-size: 8
+  # Multiplier applied per prior occurrence already in the window (so a food
+  # eaten twice in the window contributes at repeat-penalty^2 on its third
+  # bite). 1.0 disables the penalty.
+  repeat-penalty: 0.6
+  # The same idea for how much hunger and saturation the food restores. 1.0
+  # disables.
+  hunger-repeat-penalty: 0.9
+  # Repetition never cuts hunger and saturation below this fraction.
+  min-hunger-multiplier: 0.5
+
+# What each nutrient does to the player. Below `threshold` a penalty builds up
+# over onset-seconds (and fades over recovery-seconds once fixed). Above
+# `bonus-threshold` a bonus grows, reaching max-bonus at `bonus-full`.
+# Penalties and bonuses are fractions of a vanilla attribute: 0.2 is 20%.
+deficiency:
+  evaluation-interval-seconds: 10.0
+  categories:
+    # Melee damage.
+    PROTEIN:
+      enabled: true
+      threshold: 0.2
+      onset-seconds: 600
+      recovery-seconds: 300
+      attribute: attack_damage
+      max-penalty: 0.2
+      bonus-threshold: 0.6
+      bonus-full: 1.0
+      max-bonus: 0.1
+    # Walking and sprinting speed.
+    CARBOHYDRATES:
+      enabled: true
+      threshold: 0.2
+      onset-seconds: 600
+      recovery-seconds: 300
+      attribute: movement_speed
+      max-penalty: 0.15
+      bonus-threshold: 0.6
+      bonus-full: 1.0
+      max-bonus: 0.05
+    # Maximum health.
+    FATS:
+      enabled: true
+      threshold: 0.2
+      onset-seconds: 600
+      recovery-seconds: 300
+      attribute: max_health
+      max-penalty: 0.2
+      bonus-threshold: 0.6
+      bonus-full: 1.0
+      max-bonus: 0.1
+    # Attack cooldown speed.
+    VITAMINS:
+      enabled: true
+      threshold: 0.2
+      onset-seconds: 600
+      recovery-seconds: 300
+      attribute: attack_speed
+      max-penalty: 0.15
+      bonus-threshold: 0.6
+      bonus-full: 1.0
+      max-bonus: 0.1
+    # Mining speed.
+    MINERALS:
+      enabled: true
+      threshold: 0.2
+      onset-seconds: 600
+      recovery-seconds: 300
+      attribute: block_break_speed
+      max-penalty: 0.25
+      bonus-threshold: 0.6
+      bonus-full: 1.0
+      max-bonus: 0.15
+
+# Hydration is a separate per-player value. Disable it entirely with
+# `enabled: false` for servers that don't want a second bar.
+hydration:
+  enabled: true
+  max: 100.0
+  evaluation-interval-seconds: 10.0
+  base-decay-per-hour: 25.0
+  sprint-multiplier: 2.0
+  combat-multiplier: 1.5
+  combat-window-seconds: 10.0
+  # How strongly biome temperature affects decay; 0 disables the biome effect.
+  biome-sensitivity: 0.5
+  # Hydration restored by drinking each material (Bukkit Material name).
+  restore-amounts:
+    POTION: 40.0
+    MILK_BUCKET: 25.0
+    BEETROOT_SOUP: 20.0
+    MUSHROOM_STEW: 20.0
+    RABBIT_STEW: 20.0
+    SUSPICIOUS_STEW: 20.0
+    HONEY_BOTTLE: 10.0
+    MELON_SLICE: 8.0
+    APPLE: 6.0
+    GLOW_BERRIES: 3.0
+    SWEET_BERRIES: 3.0
+  # Sneak and right-click water with an empty hand to take a sip. The game only
+  # reports the click if there is a block within reach behind the water.
+  drink-from-water:
+    enabled: true
+    amount: 5.0
+    cooldown-seconds: 1.0
+    # Unlike bottled water, each sip has this chance of making the player ill.
+    sickness:
+      chance: 0.05
+      effect: hunger
+      amplifier: 0
+      duration-seconds: 20.0
+  dehydration-effect:
+    enabled: true
+    effect: slowness
+    tiers:
+      - below-fraction: 0.5
+        amplifier: 0
+      - below-fraction: 0.2
+        amplifier: 1
+
+# Energy/stamina is independently toggleable from hydration and nutrition.
+energy:
+  enabled: true
+  max: 100.0
+  evaluation-interval-seconds: 10.0
+  sprint-cost-per-hour: 120.0
+  combat-cost-per-hour: 90.0
+  combat-window-seconds: 10.0
+  # Charged while the player has broken a block within mining-window-seconds,
+  # however fast their tool is.
+  mining-cost-per-hour: 90.0
+  mining-window-seconds: 10.0
+  # Energy per jump.
+  jump-cost: 0.01
+  base-recovery-per-hour: 60.0
+  # Multiplies recovery while sleeping.
+  sleep-recovery-multiplier: 4.0
+  # Fraction of max energy restored by sleeping until the night is skipped,
+  # before the nutrition and hydration influence below.
+  night-recovery-fraction: 0.15
+  # How much dietary balance and hydration each scale recovery rate, in [0, 1].
+  nutrition-influence-weight: 0.5
+  hydration-influence-weight: 0.5
+  low-energy-effect:
+    enabled: true
+    effect: weakness
+    tiers:
+      - below-fraction: 0.3
+        amplifier: 0
+
+# Adjusts vanilla natural health regeneration by current dietary balance and
+# hydration, as a bounded multiplier rather than a replacement system.
+regeneration:
+  enabled: true
+  min-multiplier: 0.5
+  max-multiplier: 1.5
+  # How much hydration (vs. dietary balance) weighs in the multiplier, in [0, 1].
+  hydration-weight: 0.3
+  # Balance value per category that counts as "fully fed" for this modifier.
+  healthy-targets:
+    PROTEIN: 1.0
+    CARBOHYDRATES: 1.0
+    FATS: 1.0
+    VITAMINS: 1.0
+    MINERALS: 1.0
+
+# Food spoilage. Fully disableable; the most opinionated part of the plugin.
+# Food ages only while the server is running, and food a player carries does
+# not age while they are offline. Spoiled food cannot be cooked or crafted.
+# Foods of different ages (to the hour) do not stack. /metabolism food shows
+# freshness and the hours left.
+spoilage:
+  enabled: true
+  # Containers that slow spoilage from being closed until next opened. Food in
+  # them ages only while a player is near, so it keeps while its owner is away.
+  # In cold storage it does not age at all.
+  storage-inventory-types:
+    - BARREL
+    - CHEST
+    - SHULKER_BOX
+  # When true, such a container is only cold storage if it touches ice, packed ice, or
+  # blue ice, or stands in a biome cold enough for snow.
+  cold-storage-needs-ice: true
+  # Craft one food with one of the ingredient to preserve it. It keeps longer but
+  # gives fewer nutrients. Cooking preserved food makes ordinary cooked food.
+  preservation:
+    enabled: true
+    ingredient: DRIED_KELP
+    shelf-life-multiplier: 3.0
+    nutrition-multiplier: 0.8
+    # Each must also be listed under materials below.
+    foods:
+      - BEEF
+      - CHICKEN
+      - COD
+      - MUTTON
+      - PORKCHOP
+      - RABBIT
+      - SALMON
+      - TROPICAL_FISH
+      - COOKED_BEEF
+      - COOKED_CHICKEN
+      - COOKED_COD
+      - COOKED_MUTTON
+      - COOKED_PORKCHOP
+      - COOKED_RABBIT
+      - COOKED_SALMON
+      - APPLE
+      - BEETROOT
+      - CARROT
+      - POTATO
+  # Used for any of these keys a material below leaves out.
+  defaults:
+    # Food counts as spoiled below this freshness. At 0.5, half-life-hours is
+    # simply how long the food keeps.
+    freshness-floor: 0.5
+    # Applies to the nutrition, hunger, and saturation a spoiled food gives.
+    spoiled-nutrition-multiplier: 0.5
+    negative-effect:
+      enabled: true
+      effect: hunger
+      amplifier: 0
+      duration-seconds: 30.0
+  # Foods not listed never spoil: dried kelp, honey, golden foods, and so on.
+  materials:
+    BEEF:
+      half-life-hours: 4.0
+    CHICKEN:
+      half-life-hours: 4.0
+    COD:
+      half-life-hours: 4.0
+    MUTTON:
+      half-life-hours: 4.0
+    PORKCHOP:
+      half-life-hours: 4.0
+    RABBIT:
+      half-life-hours: 4.0
+    SALMON:
+      half-life-hours: 4.0
+    TROPICAL_FISH:
+      half-life-hours: 4.0
+    BEETROOT_SOUP:
+      half-life-hours: 6.0
+    MILK_BUCKET:
+      half-life-hours: 6.0
+    MUSHROOM_STEW:
+      half-life-hours: 6.0
+    RABBIT_STEW:
+      half-life-hours: 6.0
+    SUSPICIOUS_STEW:
+      half-life-hours: 6.0
+    GLOW_BERRIES:
+      half-life-hours: 6.0
+    SWEET_BERRIES:
+      half-life-hours: 6.0
+    MELON_SLICE:
+      half-life-hours: 6.0
+    COOKED_BEEF:
+      half-life-hours: 10.0
+    COOKED_CHICKEN:
+      half-life-hours: 10.0
+    COOKED_COD:
+      half-life-hours: 10.0
+    COOKED_MUTTON:
+      half-life-hours: 10.0
+    COOKED_PORKCHOP:
+      half-life-hours: 10.0
+    COOKED_RABBIT:
+      half-life-hours: 10.0
+    COOKED_SALMON:
+      half-life-hours: 10.0
+    BAKED_POTATO:
+      half-life-hours: 10.0
+    APPLE:
+      half-life-hours: 16.0
+    BREAD:
+      half-life-hours: 16.0
+    PUMPKIN_PIE:
+      half-life-hours: 16.0
+    BEETROOT:
+      half-life-hours: 24.0
+    CARROT:
+      half-life-hours: 24.0
+    COOKIE:
+      half-life-hours: 24.0
+    POTATO:
+      half-life-hours: 24.0

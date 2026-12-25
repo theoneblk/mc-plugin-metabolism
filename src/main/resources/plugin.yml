@@ -1,0 +1,21 @@
+name: Metabolism
+version: "${version}"
+main: dev.example.metabolism.MetabolismPlugin
+api-version: "${apiVersion}"
+description: Expands vanilla hunger into a nutrition system tracking dietary balance, hydration, energy, deficiencies, and spoilage.
+author: Blake Randall
+depend: [WorldCore]
+commands:
+  metabolism:
+    description: Inspect dietary balance/status and reload the configuration.
+    usage: /<command> [balance <player>|status <player>|food|display|reset <player>|reload]
+permissions:
+  metabolism.balance:
+    description: View your own dietary balance and status.
+    default: true
+  metabolism.balance.others:
+    description: View another player's dietary balance and status.
+    default: op
+  metabolism.admin:
+    description: Reload the configuration and reset players.
+    default: op
