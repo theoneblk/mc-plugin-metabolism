@@ -36,15 +36,15 @@ penalty. Each system can be configured or disabled in `config.yml`.
 The developer API for custom foods and preservation containers (plan section
 8) is not implemented yet.
 
-## WorldCore (required) and SeasonCycle (optional)
+## WorldCore (required)
 
 WorldCore is required: without it the server refuses to load Metabolism, and if WorldCore fails to
 start, Metabolism disables itself. The action-bar readout goes through WorldCore, so it does not
 overwrite other plugins' messages.
 
-With the SeasonCycle plugin installed and enabled, thirst and cold storage follow the season: food in
-a chest can keep longer in winter and spoil faster in summer. Without SeasonCycle, Metabolism uses the
-biome temperature as before.
+While a plugin provides WorldCore's shared temperature (`worldcore:temperature`), thirst and cold storage
+follow it. If that temperature is seasonal, food in a chest can keep longer in winter and spoil faster in
+summer. Otherwise Metabolism uses the biome temperature.
 
 ## Install
 
@@ -99,7 +99,7 @@ make clean       # remove all build output
 `make build-all JOBS=2`. The supported Paper targets and their Java releases are
 listed in the `PAPER_TARGETS` variable in the `Makefile`.
 
-The build downloads `worldcore-api` and `worldcore-testing` 1.0.0 for each Paper
+The build downloads `worldcore-api` and `worldcore-testing` 1.1.0 for each Paper
 version from the Forgejo package registry set in `gradle.properties`. Reading it
 needs no token.
 

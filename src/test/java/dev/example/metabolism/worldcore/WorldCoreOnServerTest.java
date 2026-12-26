@@ -4,6 +4,7 @@ import dev.example.metabolism.MetabolismPlugin;
 import dev.example.metabolism.bukkit.HydrationTask;
 import dev.example.metabolism.listener.StorageListener;
 import dev.example.worldcore.api.Key;
+import dev.example.worldcore.api.WorldCore;
 import dev.example.worldcore.testing.FakeWorldCore;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -40,11 +41,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The whole plugin with WorldCore and SeasonCycle installed: the season reaches cold storage, thirst and the HUD. */
+/** The whole plugin with WorldCore and a plugin that provides the temperature: it reaches cold storage, thirst and the HUD. */
 class WorldCoreOnServerTest {
 
     private static final long HOUR_TICKS = 72_000;
-    private static final Key TEMPERATURE = new Key("seasoncycle", "temperature");
     private static final Key HUD = new Key("metabolism", "hud");
     private static final Path CONFIG_NAME = Path.of("config.yml");
 
@@ -54,7 +54,7 @@ class WorldCoreOnServerTest {
     private MetabolismPlugin plugin;
     private PlayerMock player;
     private UUID id;
-    /** What the SeasonCycle query returns; empty means no value. */
+    /** What the temperature query returns; empty means no value. */
     private OptionalDouble season = OptionalDouble.empty();
 
     @BeforeEach
@@ -62,9 +62,9 @@ class WorldCoreOnServerTest {
         server = MockBukkit.mock();
         world = server.addSimpleWorld("world");
         world.setDifficulty(Difficulty.NORMAL);
-        Plugin seasonCycle = MockBukkit.createMockPlugin("SeasonCycle");
+        Plugin provider = MockBukkit.createMockPlugin("Provider");
         core = WorldCoreServices.register(server);
-        core.claim(seasonCycle).registerQuery(TEMPERATURE, (w, x, y, z) -> season);
+        core.claim(provider).registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> season);
         plugin = MockBukkit.load(MetabolismPlugin.class);
         player = server.addPlayer();
         id = player.getUniqueId();

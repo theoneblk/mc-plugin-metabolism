@@ -29,14 +29,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WorldLinkTest {
 
-    private static final Key TEMPERATURE = new Key("seasoncycle", "temperature");
     private static final Key HUD = new Key("metabolism", "hud");
 
     private ServerMock server;
     private WorldMock world;
     private PlayerMock player;
     private FakeWorldCore core;
-    private Plugin seasonCycle;
+    private Plugin provider;
     private Plugin metabolism;
     private WorldLink link;
 
@@ -46,7 +45,7 @@ class WorldLinkTest {
         world = server.addSimpleWorld("world");
         player = server.addPlayer();
         metabolism = MockBukkit.createMockPlugin("Metabolism");
-        seasonCycle = MockBukkit.createMockPlugin("SeasonCycle");
+        provider = MockBukkit.createMockPlugin("Provider");
         core = WorldCoreServices.register(server);
         link = WorldLink.connect(metabolism);
     }
@@ -57,8 +56,8 @@ class WorldLinkTest {
     }
 
     private void seasonTemperature(double value) {
-        core.claim(seasonCycle)
-                .registerQuery(TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(value));
+        core.claim(provider)
+                .registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.of(value));
     }
 
     @Test
@@ -91,8 +90,8 @@ class WorldLinkTest {
 
     @Test
     void anEmptyQueryGivesTheBlockTemperature() {
-        core.claim(seasonCycle)
-                .registerQuery(TEMPERATURE, (w, x, y, z) -> OptionalDouble.empty());
+        core.claim(provider)
+                .registerQuery(WorldCore.TEMPERATURE, (w, x, y, z) -> OptionalDouble.empty());
         assertEquals(StubBlock.BLOCK_TEMPERATURE, link.temperature(StubBlock.at(world, 0, 64, 0)), 0.0);
     }
 

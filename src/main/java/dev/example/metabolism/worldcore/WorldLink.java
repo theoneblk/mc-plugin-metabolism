@@ -23,13 +23,11 @@ import java.util.logging.Logger;
  * The WorldCore-backed parts Metabolism uses: seasonal temperature, the shared action bar and
  * player names.
  *
- * <p>A WorldCore failure is logged once per kind and then treated as if SeasonCycle were absent,
+ * <p>A WorldCore failure is logged once per kind and then treated as if no plugin provided a temperature,
  * so it never stops Metabolism.
  */
 public final class WorldLink {
 
-    /** Written by SeasonCycle; empty when SeasonCycle is absent or its query is not registered. */
-    private static final Key SEASON_TEMPERATURE = new Key("seasoncycle", "temperature");
     private static final Key HUD = new Key("metabolism", "hud");
 
     private final WorldCore core;
@@ -59,7 +57,7 @@ public final class WorldLink {
      */
     public double temperature(Block block) {
         OptionalDouble seasonal = failures.get("read the seasonal temperature",
-                () -> core.query(SEASON_TEMPERATURE, block.getWorld().getUID(),
+                () -> core.query(WorldCore.TEMPERATURE, block.getWorld().getUID(),
                         block.getX(), block.getY(), block.getZ()), OptionalDouble.empty());
         return seasonal.isPresent() ? seasonal.getAsDouble() : block.getTemperature();
     }
